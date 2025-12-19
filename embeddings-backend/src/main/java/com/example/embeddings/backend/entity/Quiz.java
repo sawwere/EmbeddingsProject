@@ -24,6 +24,11 @@ public class Quiz {
     @Column(nullable = false)
     private String title;
 
-    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL)
+
+    @Column(nullable = false)
+    private String topic;
+
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questions;
 }

@@ -18,6 +18,7 @@ public class QuizService {
     public Quiz create(QuizDto dto) {
         Quiz quiz = Quiz.builder()
                 .title(dto.getTitle())
+                .topic(dto.getTopic())
                 .questions(new ArrayList<>())
                 .build();
 
@@ -38,6 +39,7 @@ public class QuizService {
                 .orElseThrow(() -> new NoSuchElementException("Викторина не найдена: " + id));
 
         quiz.setTitle(dto.getTitle());
+        quiz.setTopic(dto.getTopic());
 
         quiz.getQuestions().clear();
 

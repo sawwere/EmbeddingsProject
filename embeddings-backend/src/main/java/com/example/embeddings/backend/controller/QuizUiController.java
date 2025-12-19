@@ -8,6 +8,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
 
 @Controller
 @RequestMapping("/quiz-ui")
@@ -18,7 +23,14 @@ public class QuizUiController {
 
     @GetMapping
     public String showAll(Model model) {
-        model.addAttribute("quizzes", quizService.findAll());
+        Map<String, List<Quiz>> quizzesByTopic = quizService.findAll().stream()
+                .collect(Collectors.groupingBy(
+                        Quiz::getTopic,
+                        TreeMap::new,          // сортировка тем
+                        Collectors.toList()
+                ));
+
+        model.addAttribute("quizzesByTopic", quizzesByTopic);
         return "quiz-list";
     }
 

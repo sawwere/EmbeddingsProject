@@ -7,12 +7,17 @@
 <body class="bg-light">
 <div class="container py-5 text-center">
     <h1 class="mb-4 fw-semibold">🧠 Доступные викторины</h1>
-    <div class="list-group shadow-sm mx-auto" style="max-width: 480px;">
-        <a th:each="quiz : ${quizzes}"
-           th:href="@{'/quiz-ui/' + ${quiz.id}}"
-           th:text="${quiz.title}"
-           class="list-group-item list-group-item-action list-group-item-light fw-medium">
-        </a>
+
+    <div th:each="entry : ${quizzesByTopic}">
+        <h5 class="mt-4 mb-2 text-primary"
+            th:text="${entry.key}"></h5>
+        <div class="list-group shadow-sm mx-auto" style="max-width: 480px;">
+            <a th:each="quiz : ${entry.value}"
+               th:href="@{'/quiz-ui/' + ${quiz.id}}"
+               th:text="${quiz.title}"
+               class="list-group-item list-group-item-action list-group-item-light fw-medium">
+            </a>
+        </div>
     </div>
 </div>
 </body>
