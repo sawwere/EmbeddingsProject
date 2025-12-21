@@ -61,6 +61,7 @@ public class AdminUiController {
         QuizDto dto = QuizDto.builder()
                 .id(q.getId())
                 .title(q.getTitle())
+                .topic(q.getTopic())
                 .questions(q.getQuestions().stream()
                         .map(qq -> QuestionDto.builder()
                                 .id(qq.getId())

@@ -19,6 +19,8 @@ public class QuizDto {
 
     private String description;
 
+    private String topic;
+
     @NotNull(message = "Список вопросов не может быть пустым")
     private List<QuestionDto> questions;
 }
