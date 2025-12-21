@@ -1,27 +1,11 @@
 package com.example.embeddings.backend.adapter;
 
-import com.example.embeddings.backend.config.OllamaConfigProperties;
-import com.example.embeddings.backend.dto.OllamaEmbeddingRequestDto;
-import com.example.embeddings.backend.dto.OllamaEmbeddingResponseDto;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
-
-import java.util.List;
 
 @Slf4j
 @Component

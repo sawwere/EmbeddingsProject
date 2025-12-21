@@ -1,18 +1,16 @@
 package com.example.embeddings.backend.service;
 
 import com.example.embeddings.backend.adapter.OllamaAdapter;
-import com.example.embeddings.backend.config.OllamaConfigProperties;
 import com.example.embeddings.backend.dto.AnswerResultDto;
 import com.example.embeddings.backend.dto.UserAnswerDto;
 import com.example.embeddings.backend.entity.Question;
 import com.example.embeddings.backend.repository.EmbeddingRepository;
 import com.example.embeddings.backend.repository.QuestionRepository;
-
-import java.util.*;
-import java.util.stream.Collectors;
-
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.NoSuchElementException;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
