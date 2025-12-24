@@ -1,33 +1,114 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="ru"
-      th:replace="~{_layout :: layout('Детали викторины', ~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${quiz.title}">Викторина</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f6f7fb;
+            margin: 0;
+            padding: 40px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 24px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        .topic {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .question-number {
+            font-weight: 600;
+            color: #6366f1;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .answer {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .answer b {
+            color: #065f46;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
 <body>
-<section>
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <h2 th:text="${quiz.title}">Викторина</h2>
-        <div class="d-flex gap-2">
-            <a th:href="@{'/admin/quizzes/' + ${quiz.id} + '/edit'}" class="btn btn-primary">Редактировать</a>
-            <form th:action="@{'/admin/quizzes/' + ${quiz.id} + '/warmup'}" method="post">
-                <button type="submit" class="btn btn-outline-secondary">Прогреть эмбеддинги</button>
-            </form>
+
+<div class="container">
+
+    <div class="header">
+        <h1 th:text="${quiz.title}">Название викторины</h1>
+        <div class="topic">
+            <b>Тема:</b> <span th:text="${quiz.topic}">Тема</span>
         </div>
     </div>
 
-    <div class="card card-soft">
-        <div class="card-body">
-            <h5 class="mb-3">🧩 Вопросы</h5>
-            <ol class="mb-0 ps-3">
-                <li th:each="q : ${quiz.questions}" class="mb-3">
-                    <div><strong th:text="${q.text}">Текст вопроса</strong></div>
-                    <div class="text-muted">Ответ: <span th:text="${q.correctAnswer}">Ответ</span></div>
-                </li>
-            </ol>
-        </div>
-    </div>
+    <div th:each="q, iter : ${quiz.questions}" class="question-card">
 
-    <div class="mt-4">
-        <a href="/admin" class="btn btn-outline-secondary">← Назад к списку</a>
+        <div class="question-number">
+            Вопрос [[${iter.index + 1}]]
+        </div>
+
+        <div class="question-text" th:text="${q.text}">
+            Текст вопроса
+        </div>
+
+        <div class="answer">
+            <b>Правильный ответ:</b>
+            <span th:text="${q.correctAnswer}"></span>
+        </div>
+
     </div>
-</section>
+    <a href="/admin" class="back">⬅ Назад в админку</a>
+
+</div>
+
 </body>
 </html>

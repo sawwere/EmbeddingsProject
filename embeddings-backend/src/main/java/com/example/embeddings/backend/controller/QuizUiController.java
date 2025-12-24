@@ -26,7 +26,7 @@ public class QuizUiController {
         Map<String, List<Quiz>> quizzesByTopic = quizService.findAll().stream()
                 .collect(Collectors.groupingBy(
                         Quiz::getTopic,
-                        TreeMap::new,          // сортировка тем
+                        TreeMap::new,
                         Collectors.toList()
                 ));
 

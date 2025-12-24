@@ -60,6 +60,8 @@ public class QuizService {
                 .orElseThrow(() -> new NoSuchElementException("Нет викторины с таким айди"));
     }
 
+
+
     public List<Quiz> findAll() {
         return quizRepository.findAll();
     }

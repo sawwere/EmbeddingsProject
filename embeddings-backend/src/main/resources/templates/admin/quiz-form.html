@@ -8,7 +8,6 @@
     <form th:action="${quizDto.id} == null ? '/admin/quizzes' : '/admin/quizzes/' + ${quizDto.id}"
           method="post" th:object="${quizDto}">
 
-        <!-- Основная информация -->
         <div class="card card-soft mb-4">
             <div class="card-body">
                 <label class="form-label fw-semibold">Название викторины</label>
@@ -24,7 +23,6 @@
             </div>
         </div>
 
-        <!-- Вопросы -->
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="fw-semibold m-0">🧩 Вопросы</h5>
             <button type="button" class="btn btn-outline-primary btn-sm" onclick="addQuestion()">+ Добавить вопрос</button>
@@ -54,14 +52,12 @@
             </div>
         </div>
 
-        <!-- Кнопки управления -->
         <div class="d-flex gap-2 mt-4">
             <a href="/admin" class="btn btn-secondary">← Назад</a>
             <button type="submit" class="btn btn-primary">💾 Сохранить</button>
         </div>
     </form>
 
-    <!-- Шаблон нового вопроса -->
     <template id="question-template">
         <div class="card card-soft mb-3">
             <div class="card-body">
